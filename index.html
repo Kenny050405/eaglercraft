@@ -1,1 +1,97 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <title>CloudAI</title>
+  <style>
+    :root{--bg:#090b12;--panel:#11141f;--panel2:#171b29;--text:#f7f8ff;--muted:#99a1b8;--blue:#69a7ff;--purple:#b98cff;--cyan:#63d8df;--line:#252a3b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#18213c 0,transparent 30%),radial-gradient(circle at 85% 80%,#29194a 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+    button,input,select{font:inherit}.app{max-width:1500px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:18px 14px;background:#0b0d16cc;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;margin:4px 8px 22px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--blue) 50%,var(--purple));box-shadow:0 8px 30px #6da5ff55}.new{width:100%;border:1px solid #343a50;background:linear-gradient(135deg,#1a2030,#171329);color:white;border-radius:10px;padding:11px;cursor:pointer}.new:hover{border-color:#6b78a6}.nav{margin-top:18px}.nav h3{color:#7f879d;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:15px 10px 7px}.nav button{display:flex;width:100%;align-items:center;gap:9px;border:0;background:transparent;color:#c8cde0;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left}.nav button:hover,.nav button.active{background:#1b2031;color:white}.nav button span:last-child{margin-left:auto;font-size:11px;color:#77819a}.main{display:flex;flex-direction:column;height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.mode{display:flex;background:#141725;border:1px solid var(--line);border-radius:10px;padding:3px}.mode button{border:0;background:transparent;color:#929bb1;padding:7px 12px;border-radius7px;cursor:pointer}.mode button.active{background:#252c43;color:white}.status{color:#9ba4b9;font-size:13px}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#63d69c;box-shadow:0 0 12px #63d69c;margin-right:7px}.chat{flex:1;overflow:auto;padding:32px clamp(18px,5vw,80px)}.welcome{max-width:740px;margin:auto;text-align:center;padding-top:10vh}.welcome h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0 0 14px;background:linear-gradient(135deg,#fff,#91caff,#c99cff);background-clip:text;-webkit-background-clip:text;color:transparent}.welcome p{color:var(--muted);font-size:17px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}.suggestions button{min-height:88px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#151926cc;color:#dfe4f5;padding:14px;cursor:pointer}.suggestions button:hover{border-color:#59627e;transform:translateY(-1px)}.suggestions b{display:block;margin-bottom:5px}.suggestions small{color:#929bb2}.message{max-width:900px;margin:0 auto 22px}.message.user{text-align:right}.bubble{display:inline-block;max-width:min(760px,90%);border-radius:16px;padding:13px 16px;text-align:left}.user .bubble{background:#252d48}.assistant .bubble{background:#131724;border:1px solid var(--line)}.bubble h3{margin:0 0 8px}.bubble a{color:#89baff}.composer{padding:14px 24px 20px}.form{max-width:900px;margin:auto;border:1px solid var(--line);background:#131722;border-radius:16px;padding:8px;display:flex;gap:8px;box-shadow:0 12px 40px #0005}.form input{flex:1;border:0;outline:0;background:transparent;color:white;padding:10px 12px}.form select{border:0;background:#1a1e2d;color:#cbd2e6;border-radius9px;padding:0 8px}.send{width:42px;border:0;border-radius:11px;color:#09111a;background:linear-gradient(135deg,var(--cyan),var(--blue));cursor:pointer;font-weight:900}.send:disabled{opacity:.5}.loading{color:#98a4be}.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.card{border:1px solid #30364a;border-radius:12px;padding:12px;background:#171b29}.card strong{display:block;font-size:16px}.card small{color:#9aa3ba}.error{color:#ff9e9e}.footer-note{text-align:center;color:#68718a;font-size:11px;margin-top:7px}.mobile-menu{display:none}
+    @media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{height:100dvh}.top{padding:0 12px}.status{display:none}.chat{padding:20px 12px}.suggestions{grid-template-columns:1fr}.composer{padding:10px}.welcome{padding-top:7vh}.welcome h1{font-size:38px}.mobile-menu{display:block;border:0;background:#1b2030;color:white;border-radius8px;padding8px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"></div>CloudAI</div>
+    <button class="new" id="newChat">＋ New conversation</button>
+    <nav class="nav">
+      <h3>Study</h3>
+      <button data-topic="Math"><span>∑</span> Math <span>Math</span></button>
+      <button data-topic="Physics"><span>⚛</span> Physics <span>Science</span></button>
+      <button data-topic="Chemistry"><span>◉</span> Chemistry <span>Science</span></button>
+      <button data-topic="Biology"><span>⌁</span> Biology <span>Science</span></button>
+      <button data-topic="Language Arts"><span>Aa</span> Language Arts</button>
+      <button data-topic="Social Studies"><span>◎</span> Social Studies</button>
+      <button data-topic="Spanish"><span>¿</span> Spanish</button>
+      <h3>Discover</h3>
+      <button data-topic="Guitar"><span>♫</span> Guitar</button>
+      <button data-topic="Chess"><span>♞</span> Chess</button>
+      <button data-topic="Cooking"><span>♨</span> Cooking</button>
+      <button data-topic="Anime"><span>✦</span> Anime</button>
+      <button data-topic="Wikipedia"><span>W</span> Wikipedia</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="status"><i></i> Public APIs · Keyless</div>
+      <div class="mode"><button class="active" data-mode="Flash">Flash</button><button data-mode="Atomic">Atomic</button></div>
+    </header>
+    <section class="chat" id="chat">
+      <div class="welcome" id="welcome">
+        <h1>What do you want to explore?</h1>
+        <p>Choose a subject or ask CloudAI to search trusted public data.</p>
+        <div class="suggestions">
+          <button data-prompt="Calculate 2 * (3 + 4)"><b>∑ Math</b><small>Evaluate an expression</small></button>
+          <button data-prompt="Show a chess puzzle"><b>♞ Chess</b><small>Open today’s Lichess puzzle</small></button>
+          <button data-prompt="Recipe for chicken"><b>♨ Cooking</b><small>Find a public recipe</small></button>
+          <button data-prompt="Wikipedia gravity"><b>W Wikipedia</b><small>Open the top single result</small></button>
+        </div>
+      </div>
+    </section>
+    <footer class="composer">
+      <div class="form">
+        <select id="topic" aria-label="Subject">
+          <option>Auto</option><option>Math</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Language Arts</option><option>Social Studies</option><option>Spanish</option><option>Guitar</option><option>Chess</option><option>Cooking</option><option>Anime</option><option>Wikipedia</option>
+        </select>
+        <input id="input" placeholder="Ask about anything…" autocomplete="off" />
+        <button class="send" id="send" aria-label="Send">↑</button>
+      </div>
+      <div class="footer-note">Flash = fast search · Atomic = organized result</div>
+    </footer>
+  </main>
+</div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input'),send=document.getElementById('send'),topic=document.getElementById('topic');
+let mode='Flash';
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function add(kind,html){const w=document.getElementById('welcome');if(w)w.remove();const d=document.createElement('div');d.className='message '+kind;d.innerHTML='<div class="bubble">'+html+'</div>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function get(url,options={}){const r=await fetch(url,options);if(!r.ok)throw new Error('Request failed ('+r.status+')');return r.json()}
+function detect(q){const x=q.toLowerCase();if(/puzzle|lichess|chess/.test(x))return'Chess';if(/recipe|cook|meal|ingredient/.test(x))return'Cooking';if(/anime|naruto|myanimelist|kitsu/.test(x))return'Anime';if(/wikipedia|wiki/.test(x)||/^what is /.test(x))return'Wikipedia';if(/calculate|solve|simplify|math|equation/.test(x))return'Math';if(/country|capital|population|history|geography|continent/.test(x))return'Social Studies';if(/spanish|español|translate|meaning in spanish/.test(x))return'Spanish';if(/guitar|chord/.test(x))return'Guitar';if(/chemistry|chem|compound|element/.test(x))return'Chemistry';if(/biology|gene|protein|organism|dna/.test(x))return'Biology';if(/physics|gravity|force|motion|energy/.test(x))return'Physics';if(/rhyme|word|thesaurus|synonym|poem|writing/.test(x))return'Language Arts';return topic.value==='Auto'?'Wikipedia':topic.value}
+function strip(s){return s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+async function run(q){
+  const selected=topic.value==='Auto'?detect(q):topic.value;add('user',esc(q));const box=add('assistant','<span class="loading">Searching public data…</span>');send.disabled=true;
+  try{let html='';
+    if(selected==='Math'){const expr=q.replace(/calculate|solve|evaluate|math|what is|\?/gi,'').trim();if(!expr)throw new Error('Enter an expression, such as 2 * (3 + 4).');const data=await get('https://api.mathjs.org/v4/?expr='+encodeURIComponent(expr));html='<h3>Math result</h3><div class="card"><strong>'+esc(data.result||String(data))+'</strong><small>'+esc(expr)+'</small></div>'}
+    else if(selected==='Wikipedia'){const term=q.replace(/wikipedia|wiki|search|for/gi,' ').trim();if(!term)throw new Error('Enter a Wikipedia topic.');const data=await get('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(term)+'&srlimit=1&format=json&origin=*');const r=data.query?.search?.[0];if(!r)throw new Error('No result found.');html='<h3>Wikipedia · Top result</h3><div class="card"><strong>'+esc(r.title)+'</strong><small>'+esc(strip(r.snippet))+'</small><br><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/'+encodeURIComponent(r.title.replace(/ /g,'_'))+'">Read article ↗</a></div>'}
+    else if(selected==='Anime'){const term=q.replace(/anime|search|for|find/gi,' ').trim()||'Cowboy Bebop';const data=await get('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(term)+'&limit=1');const r=data.data?.[0];if(!r)throw new Error('No anime found.');html='<h3>Anime · Top result</h3><div class="card"><strong>'+esc(r.title+'</strong><small>Score: '+(r.score||'—')+' · Episodes: '+(r.episodes||'—')+'</small><br><span>'+esc(r.synopsis?strip(r.synopsis).slice(0,220)+'…':'No synopsis available.')+'</span><br><a target="_blank" rel="noopener" href="'+esc(r.url)+'">View on MyAnimeList ↗</a></div>'}
+    else if(selected==='Cooking'){const term=q.replace(/recipe|recipes|for|cooking|cook|find|search/gi,' ').trim()||'chicken';const data=await get('https://www.themealdb.com/api/json/v1/1/search.php?s='+encodeURIComponent(term));const r=data.meals?.[0];if(!r)throw new Error('No recipe found.');const ingredients=[];for(let i=1;i<=20;i++){if(r['strIngredient'+i]?.trim())ingredients.push(r['strIngredient'+i]+' — '+r['strMeasure'+i])}html='<h3>'+esc(r.strMeal)+'</h3><div class="cardgrid"><div class="card"><strong>Area</strong><small>'+esc(r.strArea||'—')+'</small></div><div class="card"><strong>Category</strong><small>'+esc(r.strCategory||'—')+'</small></div></div><h3>Ingredients</h3><p>'+esc(ingredients.slice(0,12).join(' · '))+'</p><a target="_blank" rel="noopener" href="'+esc(r.strSource||r.strYoutube||'https://www.themealdb.com/')+'">Open recipe ↗</a>'}
+    else if(selected==='Chess'){const data=await get('https://lichess.org/api/puzzle/daily');html='<h3>Today’s Chess Puzzle</h3><div class="card"><strong>'+esc(data.puzzle?.id||data.id||'Daily puzzle')+'</strong><small>Rating: '+esc(data.puzzle?.rating||data.rating||'—')+' · Plays: '+esc(data.puzzle?.plays||data.plays||'—')+'</small><br><a target="_blank" rel="noopener" href="https://lichess.org/training/'+encodeURIComponent(data.puzzle?.id||data.id)+'">Open puzzle ↗</a></div>'}
+    else if(selected==='Social Studies'){const term=q.replace(/country|capital|population|search|for/gi,' ').trim();if(!term)throw new Error('Enter a country name.');const data=await get('https://restcountries.com/v3.1/name/'+encodeURIComponent(term)+'?fullText=true');const r=data[0];html='<h3>'+esc(r.name.common)+'</h3><div class="cardgrid"><div class="card"><strong>Capital</strong><small>'+esc(r.capital?.[0]||'—')+'</small></div><div class="card"><strong>Population</strong><small>'+esc(r.population?.toLocaleString()||'—')+'</small></div><div class="card"><strong>Region</strong><small>'+esc(r.region+' · '+(r.subregion||''))+'</small></div></div>'}
+    else if(selected==='Language Arts'){const term=q.replace(/rhymes|rhyme|synonym|words|word|like|search|for/gi,' ').trim()||'happy';const data=await get('https://api.datamuse.com/words?max=12&'+(/rhyme/.test(q.toLowerCase())?'rel_rhy=':'ml=')+encodeURIComponent(term));if(!data.length)throw new Error('No word results found.');html='<h3>'+(/rhyme/.test(q.toLowerCase())?'Rhymes':'Word associations')+'</h3><div class="card"><strong>'+esc(data.map(x=>x.word).join(' · '))+'</strong></div>'}
+    else if(selected==='Spanish'){const term=q.replace(/spanish|español|translate|meaning|word|for/gi,' ').trim()||'hello';const data=await get('https://api.datamuse.com/words?max=12&ml='+encodeURIComponent(term));html='<h3>Spanish word exploration</h3><div class="card"><strong>'+esc(term)+'</strong><small>'+esc(data.length?data.map(x=>x.word).slice(0,12).join(' · '):'Try a different English word.')+'</small></div><small>Note: this tool suggests words; use Wiktionary for verified translations.</small>'}
+    else if(selected==='Guitar'){const term=q.replace(/guitar|chords?|show|play|find/gi,' ').trim()||'C';html='<h3>Guitar chord</h3><div class="card"><strong>'+esc(term.toUpperCase())+'</strong><small>Local chord reference · Exact fingering varies by instrument and tuning</small></div>'}
+    else if(selected==='Chemistry'){const term=q.replace(/chemistry|chem|compound|search|for/gi,' ').trim();if(!term)throw new Error('Enter a chemical compound.');const data=await get('https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/'+encodeURIComponent(term)+'/property/MolecularFormula,MolecularWeight,IUPACName/JSON');const r=data.PropertyTable?.Properties?.[0];if(!r)throw new Error('No PubChem compound found.');html='<h3>PubChem compound</h3><div class="card"><strong>'+esc(r.IUPACName||term)+'</strong><small>Formula: '+esc(r.MolecularFormula||'—')+' · Molecular weight: '+esc(r.MolecularWeight||'—')+'</small></div>'}
+    else if(selected==='Biology'){const term=q.replace(/biology|search|for|find/gi,' ').trim();if(!term)throw new Error('Enter a biology topic.');const data=await get('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(term+' biology')+'&srlimit=1&format=json&origin=*');const r=data.query?.search?.[0];if(!r)throw new Error('No biology result found.');html='<h3>Biology · Wikipedia result</h3><div class="card"><strong>'+esc(r.title)+'</strong><small>'+esc(strip(r.snippet))+'</small></div>'}
+    else if(selected==='Physics'){const term=q.replace(/physics|search|for|find/gi,' ').trim();if(!term)throw new Error('Enter a physics topic.');const data=await get('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(term+' physics')+'&srlimit=1&format=json&origin=*');const r=data.query?.search?.[0];if(!r)throw new Error('No physics result found.');html='<h3>Physics · Wikipedia result</h3><div class="card"><strong>'+esc(r.title)+'</strong><small>'+esc(strip(r.snippet))+'</small></div>'}
+    box.innerHTML=html;
+  }catch(e){box.innerHTML='<span class="error">'+esc(e.message)+'</span>'}finally{send.disabled=false}
+}
+function submit(){const q=input.value.trim();if(q){input.value='';run(q)}}
+send.onclick=submit;input.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});document.getElementById('newChat').onclick=()=>location.reload();document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{topic.value=b.dataset.topic;input.focus()});document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;submit()});
+</script>
+</body>
+</html>
